@@ -2,3 +2,8 @@ sources:
   1.129.8930-495:
     sha256: 55e8df8b9041b78b5754f9df21d3279521ae8fe500ddf306158a3d5e770876ca
     url: https://github.com/bkaradzic/bgfx.cmake/releases/download/v1.129.8930-495/bgfx.cmake.v1.129.8930-495.tar.gz
+patches:
+  1.129.8930-495:
+    - patch_file: "patches/1.129.8930-495-0001-frame-latency-waitable-swap-chain.patch"
+      patch_description: "Opt-in frame-latency waitable swap chain and bgfx::waitFrameSlot, supplying what upstream 23db05b99 disabled the flag for lacking"
+      patch_type: "feature"

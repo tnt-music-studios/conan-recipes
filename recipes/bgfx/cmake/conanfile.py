@@ -1,5 +1,5 @@
 from conan import ConanFile
-from conan.tools.files import copy, get, rmdir, rm
+from conan.tools.files import apply_conandata_patches, copy, export_conandata_patches, get, rmdir, rm
 from conan.tools.build import check_min_cppstd
 from conan.tools.cmake import CMake, CMakeToolchain, CMakeDeps, cmake_layout
 from conan.tools.apple import is_apple_os
@@ -28,6 +28,7 @@ class bgfxConan(ConanFile):
 
     def export_sources(self):
         copy(self, "conan_cmake_project_include.cmake", self.recipe_folder, os.path.join(self.export_sources_folder, "src"))
+        export_conandata_patches(self)
 
     def layout(self):
         cmake_layout(self, src_folder="src")
@@ -57,6 +58,9 @@ class bgfxConan(ConanFile):
 
     def source(self):
         get(self, **self.conan_data["sources"][self.version], strip_root=True)
+        # LOCAL FIX: the opt-in frame-latency waitable swap chain and bgfx::waitFrameSlot the
+        # game's flip-paced loop waits on; the patch file's own notes carry the reasons.
+        apply_conandata_patches(self)
 
     def generate(self):
         tc = CMakeToolchain(self)
