@@ -1,0 +1,4 @@
+# Every checkout writes the recipes with LF endings on every OS, because a Conan recipe revision
+# hashes the exported files' bytes: a consumer that pins a revision must export the same one
+# whatever its git line-ending settings are.
+* text=auto eol=lf
