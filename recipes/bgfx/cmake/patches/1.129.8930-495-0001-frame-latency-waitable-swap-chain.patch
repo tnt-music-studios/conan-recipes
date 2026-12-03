@@ -437,19 +437,21 @@ index 4f95612..d36822a 100644
  
  				m_backBufferColorIdx = m_scd.bufferCount-1;
  
-@@ -1712,6 +1713,11 @@ namespace bgfx { namespace d3d12
+@@ -1712,6 +1713,13 @@ namespace bgfx { namespace d3d12
  			return m_lost;
  		}
  
++#if !BX_PLATFORM_LINUX
 +		bool waitFrameSlot(uint32_t _msecs) override
 +		{
 +			return m_dxgi.waitFrameSlot(_msecs);
 +		}
++#endif // !BX_PLATFORM_LINUX
 +
  		void flip() override
  		{
  			if (!m_lost)
-@@ -5641,6 +5647,7 @@ namespace bgfx { namespace d3d12
+@@ -5641,6 +5649,7 @@ namespace bgfx { namespace d3d12
  		scd.height     = _height;
  		scd.nwh        = _nwh;
  		scd.sampleDesc = s_msaa[0];
